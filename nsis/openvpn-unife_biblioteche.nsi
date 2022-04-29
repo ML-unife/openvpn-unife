@@ -40,11 +40,16 @@
 ##
 ## CRONOLOGIA
 ##
+## v4.8
+##   Nuovo installer di openvpn.net di tipo MSI 
+##   Download differenziato per versioni 32bit / 64bit / arm64
+##
 ## v4.7
 ##   Modificati URL: sul portale è stato sostituito "x-te" con "studiare"
 ##
 ## v4.6
 ##   Aggiunta configurazione "PTA telelavoro.ovpn"
+##   USATO NSIS 3.04
 ##
 ## v4.0
 ##   Nuova ca.crt
@@ -100,19 +105,25 @@ Function .onInit
   # Download URLs ... **MUST BE CHANGED**
   #
   
-  ${If} ${IsWin10}
-    StrCpy $URL_OpenVPNinstaller     "http://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-win10.exe/@@download"
-  ${ElseIf} ${AtLeastWin7}
-    StrCpy $URL_OpenVPNinstaller     "http://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-win7.exe/@@download"
-  ${Else}
+  # esci se sistema troppo vecchio (almeno win7)
+  ${IfNot} ${AtLeastWin7}
     MessageBox MB_OK|MB_ICONEXCLAMATION "Impossibile installare. Occorre almeno Windows 7."
 	Abort
   ${EndIf}
   
+  # determina percorso "Program Files" a seconda che sia un sistema 32 o 64bit
+  # determina URL del portale da cui scaricare openvpn (versione 32 o 64bit)
   ${If} ${RunningX64}
     StrCpy $ProgramFilePath           $PROGRAMFILES64
+	StrCpy $URL_OpenVPNinstaller     "http://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-64.msi"
   ${Else}
     StrCpy $ProgramFilePath           $PROGRAMFILES
+	StrCpy $URL_OpenVPNinstaller     "http://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-32.msi"
+  ${EndIf}
+  
+  # reimposta URL se sistema ARM
+  ${If} ${IsNativeARM64}
+    StrCpy $URL_OpenVPNinstaller     "http://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-arm64.msi"
   ${EndIf}
 
 FunctionEnd
@@ -146,7 +157,7 @@ continua:
 
   
   DetailPrint "Download di OpenVPN da $URL_OpenVPNinstaller"
-  inetc::get /TRANSLATE "Downloading: %s " "Connecting ... " s m t "" " %dkiB (%d%%) of %dkiB. (Speed: %d.%02dkiB/s) " "" $URL_OpenVPNinstaller openvpn-install.exe /END
+  inetc::get /TRANSLATE "Downloading: %s " "Connecting ... " s m t "" " %dkiB (%d%%) of %dkiB. (Speed: %d.%02dkiB/s) " "" $URL_OpenVPNinstaller openvpn-install.msi /END
 
   Pop $0
   DetailPrint "Result: $0"
@@ -163,13 +174,13 @@ continua:
   #FileClose $HashFD
   #Delete "hash.dat"
 
-  #md5dll::GetMD5File "openvpn-install.exe" 
+  #md5dll::GetMD5File "openvpn-install.msi" 
   #Pop $HashCalc
   #StrCmp $HashCalc $HashDL 0 $fnc_OVPNabort
 
   DetailPrint "Installazione OpenVPN"
-  ExecWait 'openvpn-install.exe /S' $2
-  Delete openvpn-install.exe
+  ExecWait 'openvpn-install.msi /quiet' $2
+  Delete openvpn-install.msi
   StrCmp $2 "0" 0 $fnc_OVPNabort
 SectionEnd
 
