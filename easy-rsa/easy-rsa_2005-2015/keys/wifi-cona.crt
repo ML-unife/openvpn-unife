@@ -1,0 +1,65 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 9 (0x9)
+    Signature Algorithm: md5WithRSAEncryption
+        Issuer: C=IT, ST=IT, L=FERRARA, O=OpenVPN UNIFE, CN=CENTEL/emailAddress=centel@unife.it
+        Validity
+            Not Before: Dec 17 08:25:05 2013 GMT
+            Not After : Dec 15 08:25:05 2023 GMT
+        Subject: C=IT, ST=IT, O=OpenVPN UNIFE, CN=wifi-cona/emailAddress=centel@unife.it
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (1024 bit)
+                Modulus:
+                    00:af:04:6b:7d:c0:49:4e:e5:b6:7e:3f:e7:d4:02:
+                    27:c7:72:97:94:72:39:f0:d3:f7:c2:5d:ee:33:57:
+                    cf:ab:13:b6:52:4b:64:3d:69:b9:86:fd:d7:61:61:
+                    8e:3c:38:ce:75:1a:cd:1c:fc:e9:b4:e0:df:c9:a9:
+                    75:75:ee:4b:b2:1a:25:cd:0a:5a:34:fd:c8:95:7b:
+                    39:b1:78:42:ba:ae:d9:f2:9f:c6:d9:5d:2c:4f:5c:
+                    2d:e4:54:4f:4a:06:b0:12:4a:15:3d:f0:60:ea:33:
+                    fa:9a:94:ee:b8:c7:19:c5:2c:35:7e:d6:15:93:b4:
+                    cd:e3:2f:1b:79:28:05:1a:d7
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            Netscape Comment: 
+                OpenSSL Generated Certificate
+            X509v3 Subject Key Identifier: 
+                33:80:F1:44:E2:8F:B1:BF:AD:A6:D7:B0:86:B0:96:F9:66:EE:B8:58
+            X509v3 Authority Key Identifier: 
+                keyid:50:93:1B:D1:3F:21:E0:56:59:47:44:98:1A:76:30:82:AC:A2:B9:BF
+                DirName:/C=IT/ST=IT/L=FERRARA/O=OpenVPN UNIFE/CN=CENTEL/emailAddress=centel@unife.it
+                serial:A1:5E:23:E9:18:50:10:5C
+
+    Signature Algorithm: md5WithRSAEncryption
+         3c:35:c9:ce:a3:eb:78:7c:00:ab:fe:5d:cf:d3:38:55:42:be:
+         b4:4d:88:fe:44:85:7c:0b:15:6e:3f:01:b3:bd:17:12:79:be:
+         27:80:5d:c4:19:12:90:94:15:bf:7f:85:88:4f:07:fb:c1:5b:
+         fc:03:32:58:87:60:b2:12:df:fe:59:07:51:ae:c1:17:2e:2a:
+         65:7a:b9:fa:8b:c2:2e:a9:07:c8:ee:74:00:9f:17:44:f8:95:
+         bf:3d:ec:6b:92:19:7d:c4:64:21:c8:2c:82:80:00:6c:56:58:
+         32:aa:a9:32:71:da:9c:83:6e:b5:cb:88:f9:23:17:0d:62:6d:
+         b4:9a
+-----BEGIN CERTIFICATE-----
+MIIDWTCCAsKgAwIBAgIBCTANBgkqhkiG9w0BAQQFADB1MQswCQYDVQQGEwJJVDEL
+MAkGA1UECBMCSVQxEDAOBgNVBAcTB0ZFUlJBUkExFjAUBgNVBAoTDU9wZW5WUE4g
+VU5JRkUxDzANBgNVBAMTBkNFTlRFTDEeMBwGCSqGSIb3DQEJARYPY2VudGVsQHVu
+aWZlLml0MB4XDTEzMTIxNzA4MjUwNVoXDTIzMTIxNTA4MjUwNVowZjELMAkGA1UE
+BhMCSVQxCzAJBgNVBAgTAklUMRYwFAYDVQQKEw1PcGVuVlBOIFVOSUZFMRIwEAYD
+VQQDEwl3aWZpLWNvbmExHjAcBgkqhkiG9w0BCQEWD2NlbnRlbEB1bmlmZS5pdDCB
+nzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEArwRrfcBJTuW2fj/n1AInx3KXlHI5
+8NP3wl3uM1fPqxO2UktkPWm5hv3XYWGOPDjOdRrNHPzptODfyal1de5LsholzQpa
+NP3IlXs5sXhCuq7Z8p/G2V0sT1wt5FRPSgawEkoVPfBg6jP6mpTuuMcZxSw1ftYV
+k7TN4y8beSgFGtcCAwEAAaOCAQYwggECMAkGA1UdEwQCMAAwLAYJYIZIAYb4QgEN
+BB8WHU9wZW5TU0wgR2VuZXJhdGVkIENlcnRpZmljYXRlMB0GA1UdDgQWBBQzgPFE
+4o+xv62m17CGsJb5Zu64WDCBpwYDVR0jBIGfMIGcgBRQkxvRPyHgVllHRJgadjCC
+rKK5v6F5pHcwdTELMAkGA1UEBhMCSVQxCzAJBgNVBAgTAklUMRAwDgYDVQQHEwdG
+RVJSQVJBMRYwFAYDVQQKEw1PcGVuVlBOIFVOSUZFMQ8wDQYDVQQDEwZDRU5URUwx
+HjAcBgkqhkiG9w0BCQEWD2NlbnRlbEB1bmlmZS5pdIIJAKFeI+kYUBBcMA0GCSqG
+SIb3DQEBBAUAA4GBADw1yc6j63h8AKv+Xc/TOFVCvrRNiP5EhXwLFW4/AbO9FxJ5
+vieAXcQZEpCUFb9/hYhPB/vBW/wDMliHYLIS3/5ZB1GuwRcuKmV6ufqLwi6pB8ju
+dACfF0T4lb897GuSGX3EZCHILIKAAGxWWDKqqTJx2pyDbrXLiPkjFw1ibbSa
+-----END CERTIFICATE-----

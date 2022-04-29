@@ -1,0 +1,1 @@
+V	450612064037Z		01	unknown	/C=IT/ST=Italia/O=OpenVPN UNIFE/OU=Ufficio Reti e Sistemi/CN=vpn.unife.it/emailAddress=reti.sistemi@unife.it

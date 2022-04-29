@@ -1,0 +1,52 @@
+
+
+
+
+
+OPENVPN CUSTOM - VERSIONE "INSTALLA VERSIONE VERGINE E CONFIGURA"
+
+    Problemi per aspettare (ExecWait di NSIS) che l'installer annidato, quello
+    di openvpn vergine, abbia terminato. Vengono copiati i file di
+    configurazione in una directory che non è ancora stata creata. 
+
+    "[..]
+    ExecWait always waits for the child process it started but it does not wait
+    for grandchildren.
+    [..]"
+
+
+
+OPENVPN CUSTOM - VERSIONE "SCARICA VERSIONE VERGINE E CONFIGURA"
+
+    Il programma di installazione per unife e' un wrapper del programma di
+    installazione, scritto con nsis. Mandandolo in esecuzione, lo script:
+
+    - scarica dal portale di ateneo il programma di installazione standard di
+      openvpn
+
+    - lo installa
+
+    - copia i file di configurazione nelle apposite cartelle
+
+
+
+
+
+    AGGIORNA LA VERSIONE DI OPENVPN (IL WRAPPER??)
+
+    	Nello script di installazione "xyz.nsi" modifica:
+
+	
+    	OutFile "openvpn-unife_3.1.exe"
+    	!define CERTFILE ca.crt
+    	!define CONFFILE1 "Docenti e PTA.ovpn"
+    	!define CONFFILE2 "Studenti.ovpn"
+
+
+
+    COMPILA SCRIPT NSIS
+    	tasto destro su "xyz.nsi" -> "Compile"
+
+
+    RIFERIMENTI
+        http://www.secure-computing.net/wiki/index.php/OpenVPN/HowTo_for_Windows_2
