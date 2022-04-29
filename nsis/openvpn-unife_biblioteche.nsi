@@ -61,7 +61,7 @@
 ##   Scarica openvpn-i686 o openvpn-x86_64 a seconda del sistema operativo
 
 Name "OpenVPN: installazione guidata"
-OutFile "openvpn-unife_4.7_biblioteche.exe"
+OutFile "openvpn-unife_4.8_biblioteche.exe"
 LoadLanguageFile "${NSISDIR}\Contrib\Language files\Italian.nlf"
 
 !AddPluginDir ./plugins

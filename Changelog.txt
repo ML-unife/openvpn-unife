@@ -1,0 +1,17 @@
+#
+
+v4.7 - 2022-03-01
+  Modificati URL: sul portale è stato sostituito "x-te" con "studiare"
+
+v4.6
+  Aggiunta configurazione "PTA telelavoro.ovpn"
+
+v4.0
+  Nuova ca.crt
+
+v3.5
+  Corretto nome del file da scaricare ("openvpn-installer-i686.exe")
+
+v3.4
+  Scarica openvpn-i686 o openvpn-x86_64 a seconda del sistema operativo
+
