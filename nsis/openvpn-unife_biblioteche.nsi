@@ -179,7 +179,7 @@ continua:
   #StrCmp $HashCalc $HashDL 0 $fnc_OVPNabort
 
   DetailPrint "Installazione OpenVPN"
-  ExecWait 'openvpn-install.msi /quiet' $2
+  ExecWait 'msiexec /i "openvpn-install.msi" /passive' $2
   Delete openvpn-install.msi
   StrCmp $2 "0" 0 $fnc_OVPNabort
 SectionEnd
