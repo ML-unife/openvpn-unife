@@ -150,7 +150,7 @@ FunctionEnd
 # Download and install OpenVPN
 #
 Function OVPNabort
-   MessageBox MB_OK|MB_ICONSTOP "Installation of OpenVPN failed.  Aborting!"
+   MessageBox MB_OK|MB_ICONSTOP "Installazione di OpenVPN fallita."
    Abort
 FunctionEnd
 
@@ -160,16 +160,6 @@ Section "OpenVPN - download e installazione"
   SetOutPath $TEMP
   GetFunctionAddress $fnc_OVPNabort OVPNabort
 
-  # Controlla se openvpn e' gia' installato OpenVPN
-  ReadRegStr $R0 HKLM "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\OpenVPN" "UninstallString"
-  IfFileExists $R0 +1 continua
-  
-  DetailPrint "Rimozione vecchia versione di OpenVPN"
-  #MessageBox MB_OK "OpenVPN e' gia' installato su questo computer.$\n$\nRimuovo la versione presente e installo la nuova."
-  ExecWait '"$R0" /S _?=$INSTDIR'
- 
-continua:
-
   DetailPrint "Download di OpenVPN da $URL_OpenVPNinstaller"
   inetc::get /TRANSLATE "Downloading: %s " "Connecting ... " s m t "" " %dkiB (%d%%) of %dkiB. (Speed: %d.%02dkiB/s) " "" $URL_OpenVPNinstaller openvpn-install.msi /END
 
@@ -177,10 +167,19 @@ continua:
   DetailPrint "Result: $0"
   StrCmp $0 "OK" 0 $fnc_OVPNabort
 
+  # Tenta l'intallazione
   DetailPrint "Installazione OpenVPN"
-  ExecWait 'msiexec /i "openvpn-install.msi" /passive' $2
+  ExecWait 'msiexec /i "openvpn-install.msi" /passive' $1
+  
+  # Installazione fallisce perchè già installato? si > continua;  no > termina
+  StrCmp $1 "1603" 0 termina
+  DetailPrint "Forza reinstallazione OpenVPN"
+  ExecWait 'msiexec /fa "openvpn-install.msi" /passive' $1
+      
+termina:
+  
   Delete openvpn-install.msi
-  StrCmp $2 "0" 0 $fnc_OVPNabort
+  StrCmp $1 "0" 0 $fnc_OVPNabort
 SectionEnd
 
 
@@ -210,7 +209,7 @@ Function CertInstall
    ${NSD_OnBack} certinst_noBack
 
    ${NSD_CreateLabel} 0 30 100% 80% "Installazione completata. Avviare il programma usando l'icona 'OpenVPN GUI' sul desktop"
-   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "DisplayName" "OpenVPN Installation and configuration for UniFe ${VERSION}"
+   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "DisplayName" "OpenVPN configuration for UniFe ${VERSION}"
    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "UninstallString" "$ProgramFilePath\OpenVPN\uninst-openvpn-unife.exe"
    WriteUninstaller "$ProgramFilePath\OpenVPN\uninst-openvpn-unife.exe"
    nsDialogs::Show
