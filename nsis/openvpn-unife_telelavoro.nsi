@@ -43,6 +43,10 @@
 ## v4.8
 ##   Nuovo installer di openvpn.net di tipo MSI 
 ##   Download differenziato per versioni 32bit / 64bit / arm64
+##   Pulizia script (eliminate parti inutili)
+##   Forza ri installazione se openvpn già presente
+##   Uninstall rimuove le chiavi di registro per openvpn-unife e cancella
+##   le configurazioni, non rimuove openvpn
 ##
 ## v4.7
 ##   Modificati URL: sul portale è stato sostituito "x-te" con "studiare"
@@ -60,8 +64,12 @@
 ## v3.4
 ##   Scarica openvpn-i686 o openvpn-x86_64 a seconda del sistema operativo
 
+
+!define VERSION 4.8
+!define /date MYTIMESTAMP "%Y%m%d%H%M%S"
+
 Name "OpenVPN: installazione guidata"
-OutFile "openvpn-unife_4.8_telelavoro.exe"
+OutFile "openvpn-unife_${VERSION}.${MYTIMESTAMP}_telelavoro.exe"
 LoadLanguageFile "${NSISDIR}\Contrib\Language files\Italian.nlf"
 
 !AddPluginDir ./plugins
@@ -97,20 +105,10 @@ Var URL_OpenVPNinstaller
 Var ProgramFilePath
 
 #
-# Validate installer
+# codice ripetuto in .oninit e un.oninit (installazione e disinstallazione)
 #
+!macro Inizializza
 
-Function .onInit
-  #
-  # Download URLs ... **MUST BE CHANGED**
-  #
-  
-  # esci se sistema troppo vecchio (almeno win7)
-  ${IfNot} ${AtLeastWin7}
-    MessageBox MB_OK|MB_ICONEXCLAMATION "Impossibile installare. Occorre almeno Windows 7."
-	Abort
-  ${EndIf}
-  
   # determina percorso "Program Files" a seconda che sia un sistema 32 o 64bit
   # determina URL del portale da cui scaricare openvpn (versione 32 o 64bit)
   ${If} ${RunningX64}
@@ -126,16 +124,37 @@ Function .onInit
     StrCpy $URL_OpenVPNinstaller     "http://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-arm64.msi"
   ${EndIf}
 
+!macroend
+
+#
+# preinstallazione : inizializza variabili e controlla sia almenno win7
+#
+Function .onInit
+  
+  # esci se sistema troppo vecchio (almeno win7)
+  ${IfNot} ${AtLeastWin7}
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Impossibile installare. Occorre almeno Windows 7."
+	Abort
+  ${EndIf}
+  
+  !insertmacro Inizializza
+  
 FunctionEnd
 
-
+#
+# predisinstallazione: inizializza variabili
+#
+Function un.onInit
+  
+  !insertmacro Inizializza
+  
+FunctionEnd
 
 #
 # Download and install OpenVPN
 #
-
 Function OVPNabort
-   MessageBox MB_OK|MB_ICONSTOP "Installation of OpenVPN failed.  Aborting!"
+   MessageBox MB_OK|MB_ICONSTOP "Installazione di OpenVPN fallita."
    Abort
 FunctionEnd
 
@@ -145,17 +164,6 @@ Section "OpenVPN - download e installazione"
   SetOutPath $TEMP
   GetFunctionAddress $fnc_OVPNabort OVPNabort
 
-  # Controlla se openvpn e' gia' installato OpenVPN
-  ReadRegStr $R0 HKLM "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\OpenVPN" "UninstallString"
-  IfFileExists $R0 +1 continua
-  
-  DetailPrint "Rimozione vecchia versione di OpenVPN"
-  #MessageBox MB_OK "OpenVPN e' gia' installato su questo computer.$\n$\nRimuovo la versione presente e installo la nuova."
-  ExecWait '"$R0" /S _?=$INSTDIR'
- 
-continua:
-
-  
   DetailPrint "Download di OpenVPN da $URL_OpenVPNinstaller"
   inetc::get /TRANSLATE "Downloading: %s " "Connecting ... " s m t "" " %dkiB (%d%%) of %dkiB. (Speed: %d.%02dkiB/s) " "" $URL_OpenVPNinstaller openvpn-install.msi /END
 
@@ -163,25 +171,23 @@ continua:
   DetailPrint "Result: $0"
   StrCmp $0 "OK" 0 $fnc_OVPNabort
 
-  #inetc::get /TRANSLATE "Downloading: %s " "Connecting ... " s m t "" " %dkiB (%d%%) av %dkiB. (Speed: %d.%02dkiB/s) " "" $URL_OpenVPNinstallerHash hash.dat /END
-  #Pop $1
-  #DetailPrint "Result: $1"
-  #StrCmp $1 "OK" 0 $fnc_OVPNabort
-
-  #FileOpen $HashFD "hash.dat" r
-  #IfErrors $fnc_OVPNabort
-  #FileRead $HashFD $HashDL
-  #FileClose $HashFD
-  #Delete "hash.dat"
-
-  #md5dll::GetMD5File "openvpn-install.msi" 
-  #Pop $HashCalc
-  #StrCmp $HashCalc $HashDL 0 $fnc_OVPNabort
-
+  # Tenta l'intallazione
+  # Potrebbe fallire se openvpn già installato:
+  # in alcuni casi ri-installa correttamente, in altri segnala errore 1603
+  # non chiaro da cosa dipenda
   DetailPrint "Installazione OpenVPN"
-  ExecWait 'msiexec /i "openvpn-install.msi" /passive' $2
+  ExecWait 'msiexec /i "openvpn-install.msi" /passive' $1
+  DetailPrint "Esito installazione: $1"
+  
+  # Installazione fallisce perchè già installato? si > continua;  no > termina
+  StrCmp $1 "1603" 0 termina
+  DetailPrint "Forza reinstallazione OpenVPN"
+  ExecWait 'msiexec /fa "openvpn-install.msi" /passive' $1
+      
+termina:
+  
   Delete openvpn-install.msi
-  StrCmp $2 "0" 0 $fnc_OVPNabort
+  StrCmp $1 "0" 0 $fnc_OVPNabort
 SectionEnd
 
 
@@ -193,7 +199,7 @@ Function CertInstall
    # Cancello i vecchi file di configurazione
    Delete "$ProgramFilePath\OpenVPN\config\Docenti e PTA.ovpn"
    Delete "$ProgramFilePath\OpenVPN\config\Studenti.ovpn"
-   Delete "$PROFILE\OpenVPN\config\PTA Telelavoro\PTA Telelavoro.ovpn"
+   Delete "$ProgramFilePath\OpenVPN\config\PTA Telelavoro\PTA Telelavoro.ovpn"
    
    !define CONFFILE1 "Docenti e PTA - telelavoro.ovpn"
    !define CONFFILE2 "Studenti - laboratori.ovpn"
@@ -211,7 +217,7 @@ Function CertInstall
    ${NSD_OnBack} certinst_noBack
 
    ${NSD_CreateLabel} 0 30 100% 80% "Installazione completata. Avviare il programma usando l'icona 'OpenVPN GUI' sul desktop"
-   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "DisplayName" "OpenVPN Installation and configuration for UniFe 4.5"
+   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "DisplayName" "OpenVPN configuration for UniFe ${VERSION}"
    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "UninstallString" "$ProgramFilePath\OpenVPN\uninst-openvpn-unife.exe"
    WriteUninstaller "$ProgramFilePath\OpenVPN\uninst-openvpn-unife.exe"
    nsDialogs::Show
@@ -222,13 +228,12 @@ FunctionEnd
 #
 # UNINSTALL
 #
-
 Section "Uninstall"
   Delete $ProgramFilePath\OpenVPN\uninst-openvpn-unife.exe
-  Delete $ProgramFilePath\OpenVPN\config\*.ovpn
-  Delete $ProgramFilePath\OpenVPN\config\*.p12
-  Delete $ProgramFilePath\OpenVPN\config\*.key
-  Delete $ProgramFilePath\OpenVPN\config\*.crt
-  ExecWait '"$ProgramFilePath\OpenVPN\Uninstall.exe"'
-  RMDir  $ProgramFilePath\OpenVPN\config
+  Delete "$ProgramFilePath\OpenVPN\config\Docenti e PTA - biblioteche.ovpn"
+  Delete "$ProgramFilePath\OpenVPN\config\Docenti e PTA - telelavoro.ovpn"
+  Delete "$ProgramFilePath\OpenVPN\config\Studenti - biblioteche.ovpn"
+  Delete "$ProgramFilePath\OpenVPN\config\Studenti - laboratori.ovpn"
+  #ExecWait '"$ProgramFilePath\OpenVPN\Uninstall.exe"'
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife"
 SectionEnd
