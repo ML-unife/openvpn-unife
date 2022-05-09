@@ -43,6 +43,10 @@
 ## v4.8
 ##   Nuovo installer di openvpn.net di tipo MSI 
 ##   Download differenziato per versioni 32bit / 64bit / arm64
+##   Pulizia script (eliminate parti inutili)
+##   Forza ri installazione se openvpn già presente
+##   Uninstall rimuove le chiavi di registro per openvpn-unife e cancella
+##   le configurazioni, non rimuove openvpn
 ##
 ## v4.7
 ##   Modificati URL: sul portale è stato sostituito "x-te" con "studiare"
