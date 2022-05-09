@@ -172,8 +172,12 @@ Section "OpenVPN - download e installazione"
   StrCmp $0 "OK" 0 $fnc_OVPNabort
 
   # Tenta l'intallazione
+  # Potrebbe fallire se openvpn già installato:
+  # in alcuni casi ri-installa correttamente, in altri segnala errore 1603
+  # non chiaro da cosa dipenda
   DetailPrint "Installazione OpenVPN"
   ExecWait 'msiexec /i "openvpn-install.msi" /passive' $1
+  DetailPrint "Esito installazione: $1"
   
   # Installazione fallisce perchè già installato? si > continua;  no > termina
   StrCmp $1 "1603" 0 termina
