@@ -40,6 +40,9 @@
 ##
 ## CRONOLOGIA
 ##
+## v4.9
+##   Modificati URL: da http a https
+##
 ## v4.8
 ##   Nuovo installer di openvpn.net di tipo MSI 
 ##   Download differenziato per versioni 32bit / 64bit / arm64
@@ -65,7 +68,7 @@
 ##   Scarica openvpn-i686 o openvpn-x86_64 a seconda del sistema operativo
 
 
-!define VERSION 4.8
+!define VERSION 4.9
 !define /date MYTIMESTAMP "%Y%m%d%H%M%S"
 
 Name "OpenVPN: installazione guidata"
@@ -113,15 +116,15 @@ Var ProgramFilePath
   # determina URL del portale da cui scaricare openvpn (versione 32 o 64bit)
   ${If} ${RunningX64}
     StrCpy $ProgramFilePath           $PROGRAMFILES64
-	StrCpy $URL_OpenVPNinstaller     "http://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-64.msi"
+	StrCpy $URL_OpenVPNinstaller     "https://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-64.msi"
   ${Else}
     StrCpy $ProgramFilePath           $PROGRAMFILES
-	StrCpy $URL_OpenVPNinstaller     "http://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-32.msi"
+	StrCpy $URL_OpenVPNinstaller     "https://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-32.msi"
   ${EndIf}
   
   # reimposta URL se sistema ARM
   ${If} ${IsNativeARM64}
-    StrCpy $URL_OpenVPNinstaller     "http://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-arm64.msi"
+    StrCpy $URL_OpenVPNinstaller     "https://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-arm64.msi"
   ${EndIf}
 
 !macroend
