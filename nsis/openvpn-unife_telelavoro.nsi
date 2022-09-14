@@ -40,6 +40,12 @@
 ##
 ## CRONOLOGIA
 ##
+## v4.10
+##   Aggiornamento configurazioni ovpn:
+##    + remote-cert-tls server
+##    + ignore-unknown-option block-outside-dns
+##    + rotte verso Cineca (Docenti e PTA) e INFN (studenti)
+##
 ## v4.9
 ##   Modificati URL: da http a https
 ##
@@ -68,7 +74,7 @@
 ##   Scarica openvpn-i686 o openvpn-x86_64 a seconda del sistema operativo
 
 
-!define VERSION 4.9
+!define VERSION 4.10
 !define /date MYTIMESTAMP "%Y%m%d%H%M%S"
 
 Name "OpenVPN: installazione guidata"
