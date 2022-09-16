@@ -44,7 +44,7 @@
 ##   Aggiornamento configurazioni ovpn:
 ##    + remote-cert-tls server
 ##    + ignore-unknown-option block-outside-dns
-##    + rotte verso Cineca (Docenti e PTA) e INFN (studenti)
+##    + rotte verso Cineca e INFN (Docenti e PTA) e INFN (studenti)
 ##
 ## v4.9
 ##   Modificati URL: da http a https
