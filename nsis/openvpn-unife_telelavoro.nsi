@@ -40,6 +40,9 @@
 ##
 ## CRONOLOGIA
 ##
+## v4.11
+##   Aggiornamento rotte Cineca per telelavoro
+##
 ## v4.10
 ##   Aggiornamento configurazioni ovpn:
 ##    + remote-cert-tls server
@@ -74,7 +77,7 @@
 ##   Scarica openvpn-i686 o openvpn-x86_64 a seconda del sistema operativo
 
 
-!define VERSION 4.10
+!define VERSION 4.11
 !define /date MYTIMESTAMP "%Y%m%d%H%M%S"
 
 Name "OpenVPN: installazione guidata"
