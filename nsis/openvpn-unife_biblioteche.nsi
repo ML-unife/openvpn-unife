@@ -41,6 +41,11 @@
 ## CRONOLOGIA
 ##
 ##
+## v4.12
+##   ignore-unknown-option register-dns
+##   setenv CLIENT_CERT 0
+##   setenv FRIENDLY_NAME
+##
 ## v4.11
 ##   Aggiornamento rotte Cineca per telelavoro
 ##
@@ -78,7 +83,7 @@
 ##   Scarica openvpn-i686 o openvpn-x86_64 a seconda del sistema operativo
 
 
-!define VERSION 4.11
+!define VERSION 4.12
 !define /date MYTIMESTAMP "%Y%m%d%H%M%S"
 
 Name "OpenVPN: installazione guidata"
