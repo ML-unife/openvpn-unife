@@ -40,6 +40,14 @@
 ##
 ## CRONOLOGIA
 ##
+## v4.13
+##   Sistemato problema di esecuzione batch con Ivanti (Bettarelli) che non
+##   termina completamente l'installazione (non copia i file di config):
+##   - rimossa sezione CertInstall che copiava i file di configurazione nella
+##     cartella "Program files\openvpn\config
+##   - spostata la copia dei file di configurazione nella sezione principale
+##     "OpenVPN - download e installazione"
+##
 ## v4.12
 ##   ignore-unknown-option register-dns
 ##   setenv CLIENT_CERT 0
@@ -82,7 +90,7 @@
 ##   Scarica openvpn-i686 o openvpn-x86_64 a seconda del sistema operativo
 
 
-!define VERSION 4.12
+!define VERSION 4.13
 !define /date MYTIMESTAMP "%Y%m%d%H%M%S"
 
 Name "OpenVPN: installazione guidata"
@@ -94,7 +102,6 @@ LoadLanguageFile "${NSISDIR}\Contrib\Language files\Italian.nlf"
 !include LogicLib.nsh
 !include x64.nsh
 !include WinVer.nsh
-# LoadLanguageFile "/usr/share/nsis/Contrib/Language files/<YourLanguage>.nlf"
 
 # The default installation directory - will be modified later on
 InstallDir $TEMP
@@ -109,7 +116,6 @@ XPStyle on
 #
 Page components
 Page instfiles
-Page custom CertInstall
 UninstPage instfiles
 
 
@@ -117,7 +123,6 @@ UninstPage instfiles
 # Misc variables used by the functions and sections
 #
 Var fnc_OVPNabort
-Var Dialog
 Var URL_OpenVPNinstaller
 Var ProgramFilePath
 
@@ -130,10 +135,10 @@ Var ProgramFilePath
   # determina URL del portale da cui scaricare openvpn (versione 32 o 64bit)
   ${If} ${RunningX64}
     StrCpy $ProgramFilePath           $PROGRAMFILES64
-	StrCpy $URL_OpenVPNinstaller     "https://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-64.msi"
+    StrCpy $URL_OpenVPNinstaller     "https://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-64.msi"
   ${Else}
     StrCpy $ProgramFilePath           $PROGRAMFILES
-	StrCpy $URL_OpenVPNinstaller     "https://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-32.msi"
+    StrCpy $URL_OpenVPNinstaller     "https://www.unife.it/it/studiare/servizi-online/vpn/file/openvpn-installer-x86-32.msi"
   ${EndIf}
   
   # reimposta URL se sistema ARM
@@ -205,41 +210,23 @@ termina:
   
   Delete openvpn-install.msi
   StrCmp $1 "0" 0 $fnc_OVPNabort
-SectionEnd
 
-
-Function certinst_noBack
-   Abort
-FunctionEnd
-
-Function CertInstall
-   # Cancello i vecchi file di configurazione
-   Delete "$ProgramFilePath\OpenVPN\config\Docenti e PTA.ovpn"
-   Delete "$ProgramFilePath\OpenVPN\config\Studenti.ovpn"
-   Delete "$ProgramFilePath\OpenVPN\config\PTA Telelavoro\PTA Telelavoro.ovpn"
+  # Cancello i vecchi file di configurazione
+  Delete "$ProgramFilePath\OpenVPN\config\Docenti e PTA.ovpn"
+  Delete "$ProgramFilePath\OpenVPN\config\Studenti.ovpn"
+  Delete "$ProgramFilePath\OpenVPN\config\PTA Telelavoro\PTA Telelavoro.ovpn"
    
-   !define CONFFILE1 "Docenti e PTA - telelavoro.ovpn"
-   !define CONFFILE2 "Studenti - laboratori.ovpn"
+  !define CONFFILE1 "Docenti e PTA - telelavoro.ovpn"
+  !define CONFFILE2 "Studenti - laboratori.ovpn"
 
-   SetOutPath $ProgramFilePath\OpenVPN\config
-   File "${CONFFILE1}"
-   File "${CONFFILE2}"
+  SetOutPath $ProgramFilePath\OpenVPN\config
+  File "${CONFFILE1}"
+  File "${CONFFILE2}"
 
-   nsDialogs::Create 1018
-   Pop $Dialog
-   ${If} $Dialog == error
-        Abort
-   ${EndIf}
-
-   ${NSD_OnBack} certinst_noBack
-
-   ${NSD_CreateLabel} 0 30 100% 80% "Installazione completata. Avviare il programma usando l'icona 'OpenVPN GUI' sul desktop"
-   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "DisplayName" "OpenVPN configuration for UniFe ${VERSION}"
-   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "UninstallString" "$ProgramFilePath\OpenVPN\uninst-openvpn-unife.exe"
-   WriteUninstaller "$ProgramFilePath\OpenVPN\uninst-openvpn-unife.exe"
-   nsDialogs::Show
-FunctionEnd
-
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "DisplayName" "OpenVPN configuration for UniFe ${VERSION}"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\openvpn-unife" "UninstallString" "$ProgramFilePath\OpenVPN\uninst-openvpn-unife.exe"
+  WriteUninstaller "$ProgramFilePath\OpenVPN\uninst-openvpn-unife.exe"
+SectionEnd
 
 
 #
