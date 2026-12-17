@@ -40,6 +40,9 @@
 ##
 ## CRONOLOGIA
 ##
+## v4.14
+##   Aggiornamento rotte Cineca per telelavoro
+##
 ## v4.13
 ##   Sistemato problema di esecuzione batch con Ivanti (Bettarelli) che non
 ##   termina completamente l'installazione (non copia i file di config):
@@ -90,7 +93,7 @@
 ##   Scarica openvpn-i686 o openvpn-x86_64 a seconda del sistema operativo
 
 
-!define VERSION 4.13
+!define VERSION 4.14
 !define /date MYTIMESTAMP "%Y%m%d%H%M%S"
 
 Name "OpenVPN: installazione guidata"
